@@ -1,0 +1,57 @@
+================================================================================
+DATABASE RELATIONSHIPS — संबंध (Hindi) + English summary
+File: NodeBackend/database/schema.sql
+================================================================================
+
+A) USERS (1)  ———<  (N)  PROPERTIES
+   Hindi: Ek user (jaise seller) kai saari properties list kar sakta hai.
+          `properties.user_id` = `users.id` (owner).
+   English: One-to-many. FK name: fk_properties_user.
+   ON DELETE RESTRICT: Agar user delete karna ho to pehle uski properties
+   handle karni padengi — warna DB error (data loss se bachne ke liye).
+
+B) USERS (1)  ———<  (N)  PROPERTY_IMAGES  (via PROPERTIES)
+   Actually: PROPERTIES (1) ———< (N) PROPERTY_IMAGES
+   Hindi: Ek property ki multiple photos.
+   English: property_images.property_id → properties.id
+   FK: fk_property_images_property. ON DELETE CASCADE: property delete par
+   saari images rows bhi delete.
+
+C) USERS (1)  ———<  (N)  FAVORITES  >——  (1) PROPERTIES
+   Hindi: Favorite = user ne property save ki. Many-to-many ka kaam
+          `favorites` junction table karti hai.
+   English: favorites.user_id → users.id ; favorites.property_id → properties.id
+   UNIQUE (user_id, property_id): same listing do baar save nahi.
+   ON DELETE CASCADE: user ya property delete par favorite row hat jaye.
+
+D) INQUIRIES
+   Hindi: `user_id` = woh user jisne inquiry bheji (buyer).
+          `property_id` = jis listing par inquiry hai.
+          Property ka owner `properties.user_id` se milta hai — alag column.
+   English: inquiries.property_id → properties.id (fk_inquiries_property)
+            inquiries.user_id → users.id (fk_inquiries_user)
+   Many inquiries per property; many per buyer over time.
+
+E) PROPERTIES.approved_by  ——>  USERS.id
+   Hindi: Admin ne approve kiya to kaun admin — optional.
+   English: fk_properties_approved_by. ON DELETE SET NULL.
+
+================================================================================
+FOREIGN KEY (FK) — short
+================================================================================
+- Child table me column jo parent ki PRIMARY KEY se match karti hai.
+- InnoDB FK se invalid id insert nahi hoti; referential integrity.
+
+================================================================================
+Extra columns (sirf zaroori production cheezein)
+================================================================================
+- password_hash: requirement me "password" tha; DB me hash store — column name
+  clearly "hash" rakha gaya taaki plain password mistake na ho.
+- users.updated_at, properties.updated_at: audit / edit tracking.
+- properties: listing_type (sale/rent), area_unit, rejection_reason,
+  approved_by, approved_at — moderation + search jaise real portals.
+- property_images: sort_order, is_cover — gallery order + cover photo.
+- favorites.created_at — kab save hua.
+- inquiries.status, updated_at — seller dashboard par lead status.
+
+================================================================================

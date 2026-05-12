@@ -1,0 +1,31 @@
+{
+  "name": "realestate-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express + MySQL API (auth)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon --ignore uploads/ server.js",
+    "create-admin": "node scripts/createAdmin.js",
+    "migrate": "node scripts/runMigration.js",
+    "db:setup": "node scripts/dbSetup.js",
+    "seed:agents": "node scripts/seedAgentsToDb.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cloudinary": "^2.10.0",
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "express-rate-limit": "^8.5.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.1.1",
+    "mysql2": "^3.11.5",
+    "nodemon": "^3.1.14",
+    "sharp": "^0.34.5"
+  }
+}
