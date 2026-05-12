@@ -6,7 +6,6 @@ async function upsertRecentlyViewed(userId, propertyId) {
   if (!Number.isFinite(uid) || uid < 1) return 0;
   if (!Number.isFinite(pid) || pid < 1) return 0;
 
-  // Insert or update timestamp.
   const [result] = await pool.execute(
     `INSERT INTO \`user_recently_viewed\` (\`user_id\`, \`property_id\`, \`viewed_at\`)
      VALUES (?, ?, CURRENT_TIMESTAMP(6))
